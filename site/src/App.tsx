@@ -1,0 +1,309 @@
+import { useState, useRef, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { Slider } from "@/components/ui/slider";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Download, ArrowUpRight, RotateCcw } from "lucide-react";
+import { draw, defaults } from "./metal";
+import avatar from "../../marks/avatar.png";
+import logo from "../../marks/quicksilver.png";
+import movie from "../../motion/intro.mp4";
+import poster from "../../motion/poster.png";
+const archive = import.meta.glob<string>("../../concepts/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const limits = {
+  angle: [25, 55],
+  radius: [215, 270],
+  tube: [46, 78],
+  tail: [375, 455],
+  bead: [14, 32],
+};
+const colors = {
+  Carbon: "#000000",
+  Panel: "#101418",
+  Steel: "#899BA8",
+  Ice: "#9CDEFF",
+  Silver: "#E5EEF4",
+  White: "#FFFFFF",
+};
+function save(url: string, name: string) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+}
+function Lab() {
+  const [p, set] = useState(defaults),
+    [axis, toggle] = useState(true);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const id = requestAnimationFrame(() =>
+      canvas.current
+        ?.getContext("2d")
+        ?.putImageData(new ImageData(draw(1024, p), 1024), 0, 0),
+    );
+    return () => cancelAnimationFrame(id);
+  }, [p]);
+  return (
+    <div className="grid md:grid-cols-2 items-center gap-10">
+      <div className="relative border bg-black overflow-hidden">
+        <canvas
+          aria-label="Parametric Q"
+          className="w-full"
+          ref={canvas}
+          width="1024"
+          height="1024"
+        />
+        {axis && (
+          <div
+            className="absolute top-1/2 w-full border-t border-dashed border-primary"
+            style={{ transform: "rotate(" + p.angle + "deg)" }}
+          />
+        )}
+      </div>
+      <div>
+        <Badge>Motion variant</Badge>
+        <h3>One line of force</h3>
+        <p>
+          The entry bead, ring center and tail share one axis. Measurements use
+          a 1024 × 1024 canvas centered at (512, 512). Radius follows the tube
+          centerline. Tube and bead values are radii. Tail measures from center
+          to tip bead.
+        </p>
+        {(Object.keys(p) as (keyof typeof p)[]).map((k) => (
+          <div key={k} className="my-5">
+            <div className="flex justify-between capitalize">
+              {k}{" "}
+              <code>
+                {p[k]}
+                {k === "angle" ? "°" : " px"}
+              </code>
+            </div>
+            <Slider
+              aria-label={k}
+              className="mt-2"
+              min={limits[k][0]}
+              max={limits[k][1]}
+              value={[p[k]]}
+              onValueChange={(v) =>
+                set({ ...p, [k]: Array.isArray(v) ? v[0] : v })
+              }
+            />
+          </div>
+        ))}
+        <label className="flex gap-3 mb-6">
+          <Switch checked={axis} onCheckedChange={toggle} /> Show axis
+        </label>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            onClick={() => save(canvas.current!.toDataURL(), "quicksilver.png")}
+          >
+            <Download />
+            PNG
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() =>
+              save(
+                "data:application/json," +
+                  encodeURIComponent(JSON.stringify(p, null, 2)),
+                "geometry.json",
+              )
+            }
+          >
+            JSON
+          </Button>
+          <Button variant="ghost" onClick={() => set(defaults)}>
+            <RotateCcw />
+            Reset
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+export default function App() {
+  const [copied, copy] = useState(""),
+    [name, rename] = useState("Quicksilver");
+  return (
+    <main className="mx-auto max-w-6xl px-5 md:px-12">
+      <header className="flex flex-wrap items-center gap-5 py-6 border-b">
+        <strong className="mr-auto text-xl">Quicksilver</strong>
+        <nav className="flex gap-4 flex-wrap">
+          {["Mark", "Motion", "Tokens", "UI", "Archive"].map((x) => (
+            <a key={x} href={"#" + x}>
+              {x}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <div className="grid md:grid-cols-2 items-center py-10">
+        <div>
+          <small>QUICKSILVER / VISUAL IDENTITY</small>
+          <h1 className="text-6xl lg:text-8xl tracking-tighter font-medium my-6">
+            Style guide
+          </h1>
+          <p>
+            A liquid metal Q for people building language model engines. The
+            splash traces a single diagonal through the ring.
+          </p>
+          <a
+            href={logo}
+            download="quicksilver.png"
+            className="inline-flex items-center gap-2 text-primary"
+          >
+            <Download size={17} /> Download lockup
+          </a>
+        </div>
+        <img
+          src={avatar}
+          alt="Original diagonal mercury splash"
+          className="w-full"
+        />
+      </div>
+      <section id="Mark">
+        <h2>Mark geometry</h2>
+        <Lab />
+        <p>
+          Keep the original splash for GitHub. Use the smoother construction
+          above for motion. Leave one tube radius clear on each side. Use the
+          symbol alone below 160 px and avoid detailed chrome below 32 px. Keep
+          the background black and the ring circular.
+        </p>
+      </section>
+      <section id="Motion">
+        <h2>Motion</h2>
+        <video
+          className="border w-full"
+          controls
+          playsInline
+          preload="none"
+          poster={poster}
+          src={movie}
+        />
+        <p>
+          At 0.53 s the bead strikes. Two waves meet at the lower right and draw
+          out the tail. The name fades in at 1.2 s. Hold the final frame for the
+          cut. Use the still for reduced motion.
+        </p>
+        <a download="quicksilver.mp4" href={movie}>
+          Download MP4 · 1080p / 30 fps
+        </a>
+        　
+        <a download href={poster}>
+          Poster PNG
+        </a>
+      </section>
+      <section id="Tokens">
+        <h2>Color & type</h2>
+        <div className="grid grid-cols-2 md:grid-cols-6">
+          {Object.entries(colors).map(([label, hex]) => (
+            <button
+              key={hex}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(hex);
+                  copy(label + " copied");
+                } catch {
+                  copy(hex);
+                }
+              }}
+              className="text-left border p-3"
+            >
+              <div className="h-24 mb-4" style={{ background: hex }} />
+              {label}
+              <br />
+              <code>{hex}</code>
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite">
+          {copied || "Select a swatch to copy its hex value."}
+        </p>
+        <Input
+          aria-label="Type specimen"
+          value={name}
+          onChange={(e) => rename(e.target.value)}
+        />
+        {[
+          [72, 500],
+          [36, 500],
+          [16, 400],
+          [12, 600],
+        ].map(([size, weight]) => (
+          <div className="border-b py-4 overflow-hidden" key={size}>
+            <small>
+              GEIST / {size} PX / {weight}
+            </small>
+            <div
+              style={{
+                fontSize: size,
+                fontWeight: weight,
+                letterSpacing: size > 30 ? "-.05em" : "normal",
+                overflowWrap: "anywhere",
+              }}
+            >
+              {name}
+            </div>
+          </div>
+        ))}
+        <p>
+          Use Ice for actions, Steel for secondary copy and Silver for body text
+          on Carbon. Space elements in 4 px increments. Use 8 px corners on
+          controls and 48 px between content groups.
+        </p>
+      </section>
+      <section id="UI">
+        <h2>Interface</h2>
+        <Tabs defaultValue="controls">
+          <TabsList>
+            <TabsTrigger value="controls">Controls</TabsTrigger>
+            <TabsTrigger value="code">Usage</TabsTrigger>
+          </TabsList>
+          <TabsContent value="controls">
+            <div className="flex flex-wrap gap-4 items-center bg-card p-6">
+              <Button onClick={() => save(avatar, "avatar.png")}>
+                Get avatar
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => (location.hash = "Mark")}
+              >
+                Open lab <ArrowUpRight />
+              </Button>
+              <Button disabled>Disabled</Button>
+              <Badge>Stable</Badge>
+            </div>
+          </TabsContent>
+          <TabsContent value="code">
+            <pre className="overflow-auto py-6">
+              {
+                'import { Button } from "@/components/ui/button"\n\n<Button variant="outline">Open lab</Button>'
+              }
+            </pre>
+          </TabsContent>
+        </Tabs>
+        <p>
+          Use one primary action per group. Give inputs visible labels and keep
+          keyboard focus visible. Pair status colors with text.
+        </p>
+      </section>
+      <section id="Archive">
+        <h2>Design archive</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          {Object.entries(archive).map(([path, url]) => (
+            <a key={path} href={url}>
+              <img loading="lazy" src={url} alt="" className="mb-2" />
+              {path.split("/").pop()?.replace(".png", "").replace("-", " / ")}
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
