@@ -2,7 +2,10 @@
 
 [Interactive guide](https://quicksilver-ai.github.io/style-guide/) · [Download intro](https://raw.githubusercontent.com/quicksilver-ai/style-guide/main/motion/intro.mp4) · [Concept archive](concepts/)
 
-<img src="marks/quicksilver.png" width="280" alt="Quicksilver splash">
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="marks/quicksilver-on-dark.png">
+    <img src="marks/quicksilver-on-light.png" width="240" alt="Quicksilver">
+  </picture>
 
 ## Artwork
 
@@ -27,3 +30,11 @@ The lab exports PNG and JSON. To customize the intro, copy the exported values i
 From site run npm ci and npm run dev. The guide uses React, Vite, Tailwind CSS 4 and shadcn/ui with Base UI. [Theme variables](site/src/index.css) define the dark palette. [Components](site/src/components/ui) include buttons, badges, sliders, switches, tabs and inputs. Use Geist Variable for the interface.
 
 Run sh render.sh to regenerate the video and stills. Run npm run build and npm run preview, then node smoke.mjs in another terminal with Chrome installed. Publish the contents of site/dist with a .nojekyll file to the gh-pages branch.
+
+## Theme assets
+
+![Light and dark previews](marks/preview.png)
+
+[Transparent symbol](marks/transparent.png) · [White background](marks/quicksilver-light.png) · [Dark background](marks/quicksilver-dark.png) · [All PNGs](marks/)
+
+The on-light and on-dark files have transparent backgrounds and contrasting Geist wordmarks. Run node export-brand.mjs from site to rebuild these from the transparent master.
