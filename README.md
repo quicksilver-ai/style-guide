@@ -38,3 +38,13 @@ Run sh render.sh to regenerate the video and stills. Run npm run build and npm r
 [Transparent symbol](marks/transparent.png) · [White background](marks/quicksilver-light.png) · [Dark background](marks/quicksilver-dark.png) · [All PNGs](marks/)
 
 The on-light and on-dark files have transparent backgrounds and contrasting Geist wordmarks. Run node export-brand.mjs from site to rebuild these from the transparent master.
+
+## Fusion Graph · KGDAG
+
+<img src="marks/fusion-graph.png" width="240" alt="Three mercury branches converging into one kernel">
+
+The branches represent reusable parts that a [fusion graph](https://github.com/quicksilver-ai/quicksilver/blob/main/docs/KERNEL-GROUPS.md) combines into one GPU kernel. The three inputs are illustrative. Keep the output on the right.
+
+[Transparent symbol](marks/fusion-graph.png) · [For light surfaces](marks/fusion-graph-on-light.png) · [For dark surfaces](marks/fusion-graph-on-dark.png)
+
+[Browse all assets](https://quicksilver-ai.github.io/style-guide/#Assets) · [Download the complete ZIP](https://quicksilver-ai.github.io/style-guide/quicksilver-assets.zip)

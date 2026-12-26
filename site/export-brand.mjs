@@ -22,3 +22,13 @@ for(const [i,theme] of ['light','dark'].entries()){
  preview.drawImage(canvas,j*300,i*300,300,300)
  }}
 writeFileSync('../marks/preview.png',sheet.toBuffer('image/png'))
+const fusion=await loadImage('../marks/fusion-graph.png')
+for(const theme of ['light','dark']){
+ const canvas=createCanvas(1280,1280),ctx=canvas.getContext('2d')
+ ctx.drawImage(fusion,128,-12,1024,1024)
+ ctx.fillStyle=theme==='dark'?'#fff':'#101418'
+ ctx.font='600 152px Geist'
+ ctx.textAlign='center'
+ ctx.fillText('Fusion Graph',640,1110)
+ writeFileSync('../marks/fusion-graph-on-'+theme+'.png',canvas.toBuffer('image/png'))
+}
