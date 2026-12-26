@@ -7,10 +7,15 @@ import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Download, ArrowUpRight, RotateCcw } from "lucide-react";
 import { draw, defaults } from "./metal";
-import avatar from "../../marks/avatar.png";
-import logo from "../../marks/quicksilver.png";
+import avatar from "../../marks/github-avatar.png";
+import logo from "../../marks/quicksilver-on-dark.png";
 import movie from "../../motion/intro.mp4";
 import poster from "../../motion/poster.png";
+const assets = import.meta.glob<string>("../../marks/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
 const archive = import.meta.glob<string>("../../concepts/*.png", {
   eager: true,
   query: "?url",
@@ -135,7 +140,7 @@ export default function App() {
       <header className="flex flex-wrap items-center gap-5 py-6 border-b">
         <strong className="mr-auto text-xl">Quicksilver</strong>
         <nav className="flex gap-4 flex-wrap">
-          {["Mark", "Motion", "Tokens", "UI", "Archive"].map((x) => (
+          {["Assets", "Mark", "Motion", "Tokens", "UI", "Archive"].map((x) => (
             <a key={x} href={"#" + x}>
               {x}
             </a>
@@ -166,6 +171,65 @@ export default function App() {
           className="w-full"
         />
       </div>
+
+      <section id="Assets">
+        <div className="flex flex-wrap items-baseline justify-between">
+          <h2>Brand assets</h2>
+          <a className="text-primary" href="./quicksilver-assets.zip" download>
+            Download all assets ↓ ZIP
+          </a>
+        </div>
+        <div className="grid md:grid-cols-2 items-center gap-6">
+          <img
+            src={assets["../../marks/fusion-graph.png"]}
+            className="w-72 mx-auto"
+            alt="Three mercury branches merging into a single rounded cube"
+          />
+          <div>
+            <small>KGDAG / KERNEL GROUPS</small>
+            <h3>Fusion Graph</h3>
+            <p>
+              Three liquid branches flow into one GPU kernel. The graph combines
+              reusable parts at build time. Keep the output on the right.
+            </p>
+            <a
+              href={assets["../../marks/fusion-graph.png"]}
+              download="fusion-graph.png"
+              className="text-primary"
+            >
+              Download transparent symbol ↓
+            </a>
+          </div>
+        </div>
+        <p>
+          Choose “on-light” or “on-dark” for transparent lettering matched to
+          your background. The ZIP also includes the design archive and intro.
+        </p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {Object.entries(assets).map(([path, url]) => {
+            const name = path.split("/").pop()!;
+            return (
+              <a
+                key={name}
+                download={name}
+                href={url}
+                className="border p-3 text-sm break-all"
+              >
+                <img
+                  loading="lazy"
+                  src={url}
+                  alt=""
+                  className={
+                    "w-full aspect-square object-contain mb-3 " +
+                    (name.includes("light") ? "bg-white" : "bg-card")
+                  }
+                />
+                {name} ↓
+              </a>
+            );
+          })}
+        </div>
+      </section>
       <section id="Mark">
         <h2>Mark geometry</h2>
         <Lab />
