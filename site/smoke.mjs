@@ -33,7 +33,8 @@ try {
     }
     await page.getByText("Usage").click();
     await page.locator("pre").waitFor();
-    await page.locator("video").evaluate((v) => v.play());
+    for (const player of await page.locator("video").all())
+      await player.evaluate((v) => v.play());
     console.log(width, "passed");
   }
 } finally {
