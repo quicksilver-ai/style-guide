@@ -256,12 +256,12 @@ export default function App() {
           src={fusionMovie}
         />
         <p>
-          Three mercury streams orbit inward, meet in a flash and settle into
-          the 02 mark. Use the poster for reduced motion.
+          Three mercury droplets stretch into curved arms and join at the center
+          of the 02 mark. Use the poster for reduced motion.
         </p>
         <div className="flex flex-wrap gap-6 mb-12 text-primary">
           <a download="fusion-graph.mp4" href={fusionMovie}>
-            Download MP4 · 4.8 s · 1080p / 30 fps
+            Download MP4 · 4.8 s · 1080p / 60 fps
           </a>
           <a download="fusion-poster.png" href={fusionPoster}>
             Poster PNG
