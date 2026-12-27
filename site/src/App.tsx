@@ -1,3 +1,5 @@
+import fusionMovie from "../../motion/fusion-graph.mp4";
+import fusionPoster from "../../motion/fusion-poster.png";
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -183,14 +185,15 @@ export default function App() {
           <img
             src={assets["../../marks/fusion-graph.png"]}
             className="w-72 mx-auto"
-            alt="Three mercury branches merging into a single rounded cube"
+            alt="Three liquid metal streams spiraling into one core"
           />
           <div>
             <small>KGDAG / KERNEL GROUPS</small>
             <h3>Fusion Graph</h3>
             <p>
-              Three liquid branches flow into one GPU kernel. The graph combines
-              reusable parts at build time. Keep the output on the right.
+              Three streams spiral into a single luminous core. The graph
+              combines reusable parts at build time. Use 02 for the mark and 03
+              for motion.
             </p>
             <a
               href={assets["../../marks/fusion-graph.png"]}
@@ -203,7 +206,8 @@ export default function App() {
         </div>
         <p>
           Choose “on-light” or “on-dark” for transparent lettering matched to
-          your background. The ZIP also includes the design archive and intro.
+          your background. The ZIP also includes the design archive and both
+          intros.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {Object.entries(assets).map(([path, url]) => {
@@ -242,6 +246,28 @@ export default function App() {
       </section>
       <section id="Motion">
         <h2>Motion</h2>
+        <h3 id="Fusion">Fusion Graph</h3>
+        <video
+          className="border w-full"
+          controls
+          playsInline
+          preload="none"
+          poster={fusionPoster}
+          src={fusionMovie}
+        />
+        <p>
+          Three mercury streams orbit inward, meet in a flash and settle into
+          the 02 mark. Use the poster for reduced motion.
+        </p>
+        <div className="flex flex-wrap gap-6 mb-12 text-primary">
+          <a download="fusion-graph.mp4" href={fusionMovie}>
+            Download MP4 · 4.8 s · 1080p / 30 fps
+          </a>
+          <a download="fusion-poster.png" href={fusionPoster}>
+            Poster PNG
+          </a>
+        </div>
+        <h3>Quicksilver</h3>
         <video
           className="border w-full"
           controls
