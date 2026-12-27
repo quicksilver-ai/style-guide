@@ -43,7 +43,7 @@ The on-light and on-dark files have transparent backgrounds and contrasting Geis
 
 <img src="marks/fusion-graph.png" width="240" alt="Three mercury streams spiraling together">
 
-Three streams spiral into a luminous center. They represent reusable parts that a [fusion graph](https://github.com/quicksilver-ai/quicksilver/blob/main/docs/KERNEL-GROUPS.md) combines into one GPU kernel. The three inputs are illustrative. Use study 02 for the mark and 03 for motion. [Download the silent intro](motion/fusion-graph.mp4) or [use its still](motion/fusion-poster.png). Rebuild it with `bash orbital.sh` from site.
+Three streams spiral into a luminous center. They represent reusable parts that a [fusion graph](https://github.com/quicksilver-ai/quicksilver/blob/main/docs/KERNEL-GROUPS.md) combines into one GPU kernel. The three inputs are illustrative. Use study 02 for the mark and the 3.7-second impact sequence for motion. [Download the silent intro](motion/fusion-graph.mp4) or [use its still](motion/fusion-poster.png). Rebuild it with `bash impact.sh` from site.
 
 [Transparent symbol](marks/fusion-graph.png) · [For light surfaces](marks/fusion-graph-on-light.png) · [For dark surfaces](marks/fusion-graph-on-dark.png)
 
