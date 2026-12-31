@@ -84,37 +84,40 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
+  --horizon: #206DBC;
+  --rose: #FF6591;
+  --radius: 8px;
+  --background: #060C20;
+  --foreground: #FFFFFF;
+  --card: #101C35;
+  --card-foreground: #E5EEF4;
+  --popover: #101C35;
+  --popover-foreground: #E5EEF4;
+  --primary: #98F6FF;
+  --primary-foreground: #060C20;
+  --secondary: #192B4B;
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --muted: #192B4B;
+  --muted-foreground: #A9BCD5;
+  --accent: #203B60;
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --destructive: #FF6591;
+  --border: #263955;
+  --input: #395677;
+  --ring: #98F6FF;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
+  --sidebar: #101C35;
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-primary: #98F6FF;
+  --sidebar-primary-foreground: #060C20;
+  --sidebar-accent: #192B4B;
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-border: #263955;
+  --sidebar-ring: #98F6FF;
 }
 
 @layer base {
@@ -127,17 +130,6 @@
   html {
     @apply font-sans;
   }
-}
-.dark {
-  --background: #000;
-  --foreground: #e5eef4;
-  --primary: #9cdeff;
-  --primary-foreground: #000;
-  --card: #101418;
-  --border: #29333b;
-  --ring: #9cdeff;
-  --muted-foreground: #899ba8;
-  --radius: 8px;
 }
 section {
   border-top: 1px solid var(--border);
@@ -165,7 +157,7 @@ code {
   letter-spacing: 0.06em;
 }
 p {
-  color: #aabac6;
+  color: var(--muted-foreground);
   line-height: 1.65;
   max-width: 68ch;
   margin: 18px 0;
@@ -176,4 +168,53 @@ a:hover {
 }
 button {
   cursor: pointer;
+}
+
+body {
+  background: radial-gradient(ellipse 68% 570px at 83% 245px, #206dbc66, transparent),
+    radial-gradient(ellipse 40% 450px at 13% 380px, #aa387533, transparent), var(--background);
+}
+.hero-mark, .closing-example {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(100%, 520px);
+  margin: auto;
+}
+.hero-mark img {
+  width: 86%;
+  filter: drop-shadow(6px -3px 16px #98f6ff40) drop-shadow(-6px 5px 14px #ff659140);
+}
+.closing-example {
+  background: radial-gradient(ellipse at 89% 25%, #206dbc88, transparent 65%),
+    radial-gradient(ellipse at 10% 60%, #aa387555, transparent 60%), var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  container-type: inline-size;
+  overflow: hidden;
+}
+.closing-example img { width: 65%; position: absolute; top: 8%; }
+.closing-example a { position: absolute; top: 76%; font-size: 5.4cqw; font-weight: 600; color: var(--primary); }
+.hero-mark::before, .closing-example::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 80%;
+  width: 86%;
+  height: 10%;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: linear-gradient(100deg, var(--rose), transparent 50%, var(--primary)) border-box;
+  mask: linear-gradient(black 0 0) padding-box exclude, linear-gradient(black 0 0);
+}
+.closing-example::before { top: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark::before, .closing-example::before { animation: reflect 4.5s ease-out infinite; }
+  @keyframes reflect {
+    0% { transform: scale(.65); opacity: 0; }
+    40% { opacity: .8; }
+    100% { transform: scale(1.1); opacity: 0; }
+  }
 }

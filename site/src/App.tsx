@@ -1,3 +1,4 @@
+import mercury from "./assets/mercury.webp";
 import fusionMovie from "../../motion/fusion-graph.mp4";
 import fusionPoster from "../../motion/fusion-poster.png";
 import { useState, useRef, useEffect } from "react";
@@ -9,6 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Download, ArrowUpRight, RotateCcw } from "lucide-react";
 import { draw, defaults } from "./metal";
+import mark from "../../marks/transparent.png";
 import avatar from "../../marks/github-avatar.png";
 import logo from "../../marks/quicksilver-on-dark.png";
 import movie from "../../motion/intro.mp4";
@@ -31,11 +33,13 @@ const limits = {
   bead: [14, 32],
 };
 const colors = {
-  Carbon: "#000000",
-  Panel: "#101418",
-  Steel: "#899BA8",
-  Ice: "#9CDEFF",
+  Midnight: "#060C20",
+  Panel: "#101C35",
+  Horizon: "#206DBC",
+  Rose: "#FF6591",
+  Ice: "#98F6FF",
   Silver: "#E5EEF4",
+  Steel: "#A9BCD5",
   White: "#FFFFFF",
 };
 function save(url: string, name: string) {
@@ -142,14 +146,14 @@ export default function App() {
       <header className="flex flex-wrap items-center gap-5 py-6 border-b">
         <strong className="mr-auto text-xl">Quicksilver</strong>
         <nav className="flex gap-4 flex-wrap">
-          {["Assets", "Mark", "Motion", "Tokens", "UI", "Archive"].map((x) => (
+          {["Assets", "Mercury", "Mark", "Motion", "Tokens", "UI", "Archive"].map((x) => (
             <a key={x} href={"#" + x}>
               {x}
             </a>
           ))}
         </nav>
       </header>
-      <div className="grid md:grid-cols-2 items-center py-10">
+      <div className="identity-hero grid md:grid-cols-2 items-center py-10">
         <div>
           <small>QUICKSILVER / VISUAL IDENTITY</small>
           <h1 className="text-6xl lg:text-8xl tracking-tighter font-medium my-6">
@@ -167,11 +171,9 @@ export default function App() {
             <Download size={17} /> Download lockup
           </a>
         </div>
-        <img
-          src={avatar}
-          alt="Original diagonal mercury splash"
-          className="w-full"
-        />
+        <div className="hero-mark">
+          <img src={mark} alt="Liquid metal Q with a diagonal splash" />
+        </div>
       </div>
 
       <section id="Assets">
@@ -234,6 +236,14 @@ export default function App() {
           })}
         </div>
       </section>
+      <section id="Mercury" className="grid items-center gap-6 md:grid-cols-[1fr_260px]">
+        <div>
+          <h2>Mercury</h2>
+          <p>Mercury is the QuickSilver character who introduces the registry and narrates the short videos. Special thanks to David Dalcu for designing her.</p>
+          <p>Use a transparent portrait facing the headline. Keep the eyes and silver hair clear of text, and place the reflected light behind the silhouette.</p>
+        </div>
+        <img src={mercury} width="260" height="260" alt="Mercury giving the peace sign" className="mx-auto" />
+      </section>
       <section id="Mark">
         <h2>Mark geometry</h2>
         <Lab />
@@ -241,11 +251,22 @@ export default function App() {
           Keep the original splash for GitHub. Use the smoother construction
           above for motion. Leave one tube radius clear on each side. Use the
           symbol alone below 160 px and avoid detailed chrome below 32 px. Keep
-          the background black and the ring circular.
+          the ring circular. Use the transparent mark over Midnight so the reflection stays visible.
         </p>
       </section>
       <section id="Motion">
         <h2>Motion</h2>
+        <h3>Closing card</h3>
+        <div className="closing-example">
+          <img src={logo} alt="QuickSilver" />
+          <a href="https://qsrv.ai">qsrv.ai</a>
+        </div>
+        <p>
+          Fade into the transparent lockup over 450 ms. Keep the wordmark and
+          address still while the ripple spreads beneath the Q. Hold the
+          finished card for at least 1.8 seconds. On the web, use a still
+          reflection when the viewer prefers reduced motion.
+        </p>
         <h3 id="Fusion">Fusion Graph</h3>
         <video
           className="border w-full"
@@ -291,7 +312,7 @@ export default function App() {
       </section>
       <section id="Tokens">
         <h2>Color & type</h2>
-        <div className="grid grid-cols-2 md:grid-cols-6">
+        <div className="grid grid-cols-2 md:grid-cols-4">
           {Object.entries(colors).map(([label, hex]) => (
             <button
               key={hex}
@@ -344,7 +365,7 @@ export default function App() {
         ))}
         <p>
           Use Ice for actions, Steel for secondary copy and Silver for body text
-          on Carbon. Space elements in 4 px increments. Use 8 px corners on
+          on Midnight. Use Horizon for reflected light and Rose for the opposite rim. Space elements in 4 px increments. Use 8 px corners on
           controls and 48 px between content groups.
         </p>
       </section>

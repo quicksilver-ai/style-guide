@@ -11,6 +11,12 @@
 
 Use the [original lockup](marks/quicksilver.png) on black. The [avatar](marks/avatar.png) has extra clearance for circular masks. Both preserve the left design from [study 10](concepts/10-splash.png). The artwork is raster. The [motion mark](marks/axis.png) is a separate procedural interpretation with a transparent background.
 
+## Mercury and the closing card
+
+Mercury is the QuickSilver character. Special thanks to David Dalcu for her design.
+
+Use the [transparent lockup](marks/quicksilver-on-dark.png) on Midnight (`#060C20`). Reflect Horizon blue (`#206DBC`) from the upper right and Rose (`#FF6591`) from the lower left. Keep the light behind the mark and set `qsrv.ai` in Ice (`#98F6FF`). Fade in over 450 ms and leave the URL visible for at least 1.8 seconds. The [web theme](site/src/index.css) includes a static treatment for reduced motion.
+
 ## Motion geometry
 
 The [renderer](site/src/metal.ts) uses a 1024 px square with origin at top left. The center is (512, 512). The axis runs 40° clockwise from horizontal. In local coordinates the incoming bead travels along the positive axis and the outgoing bead ends on that same line.
